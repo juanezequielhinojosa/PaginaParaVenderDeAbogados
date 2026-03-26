@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalFlow - Landings para Abogados</title>
+    <link rel="stylesheet" href="/src/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white font-sans selection:bg-indigo-100 selection:text-indigo-900">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-8 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 group cursor-pointer">
+                <div class="w-10 h-10 bg-slate-950 rounded-xl flex items-center justify-center text-white transition-all group-hover:rotate-6 group-hover:scale-110">
+                    <i data-lucide="scale" class="w-6 h-6"></i>
+                </div>
+                <span class="text-2xl font-serif font-bold tracking-tight text-slate-950">LegalFlow</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-10">
+                <a href="#demos" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors relative group" data-i18n="nav_demos">
+                    Demos
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#beneficios" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors relative group" data-i18n="nav_benefits">
+                    Beneficios
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#planes" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors relative group" data-i18n="nav_plans">
+                    Planes
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#contacto" class="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors relative group" data-i18n="nav_contact">
+                    Contacto
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-600 transition-all group-hover:w-full"></span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button id="lang-toggle" class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-[10px] font-black text-slate-600 hover:bg-slate-50 transition-all">
+                        EN
+                    </button>
+                    <a href="#contacto" class="px-8 py-3 bg-slate-950 text-white rounded-full text-sm font-bold hover:bg-indigo-600 transition-all shadow-xl shadow-slate-950/10 hover:shadow-indigo-600/20 flex items-center justify-center" data-i18n="nav_cta">
+                        Empezar ahora
+                    </a>
+                </div>
+            </div>
+
+            <button id="menu-toggle" class="md:hidden text-slate-950">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white transform translate-x-full transition-transform duration-500 md:hidden">
+        <div class="p-8">
+            <div class="flex justify-between items-center mb-12">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-slate-950 rounded-xl flex items-center justify-center text-white">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-serif font-bold text-slate-950">LegalFlow</span>
+                </div>
+                <button id="menu-close" class="text-slate-950">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-8">
+                <a href="#demos" class="text-3xl font-serif font-bold text-slate-950" data-i18n="nav_demos">Demos</a>
+                <a href="#beneficios" class="text-3xl font-serif font-bold text-slate-950" data-i18n="nav_benefits">Beneficios</a>
+                <a href="#planes" class="text-3xl font-serif font-bold text-slate-950" data-i18n="nav_plans">Planes</a>
+                <a href="#contacto" class="text-3xl font-serif font-bold text-slate-950" data-i18n="nav_contact">Contacto</a>
+                <div class="flex flex-col gap-4 mt-8">
+                    <button id="lang-toggle-mobile" class="w-full py-4 border-2 border-slate-100 text-slate-950 rounded-2xl font-bold text-lg flex items-center justify-center gap-2">
+                        <i data-lucide="languages" class="w-5 h-5"></i>
+                        <span data-i18n="lang_switch">Cambiar a Inglés</span>
+                    </button>
+                    <a href="#contacto" class="w-full py-6 bg-slate-950 text-white rounded-2xl font-bold text-xl flex items-center justify-center" data-i18n="nav_cta">
+                        Empezar ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-32 overflow-hidden">
+        <!-- Background Textures -->
+        <div class="absolute inset-0 -z-10 bg-white">
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 bg-grid-slate-200 opacity-40"></div>
+            <!-- Noise Texture -->
+            <div class="absolute inset-0 bg-noise opacity-[0.05] mix-blend-multiply"></div>
+            <!-- Gradient Glows -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-30">
+                <div class="absolute top-0 left-1/4 w-[800px] h-[800px] bg-indigo-100 rounded-full blur-[140px]"></div>
+                <div class="absolute bottom-0 right-1/4 w-[700px] h-[700px] bg-blue-50 rounded-full blur-[120px]"></div>
+                <div class="absolute top-1/2 right-1/3 w-[600px] h-[600px] bg-slate-100 rounded-full blur-[100px]"></div>
+            </div>
+            <!-- Bottom Fade -->
+            <div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-white to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-50 border border-indigo-100 rounded-full text-indigo-700 text-[10px] font-black uppercase tracking-[0.2em] mb-10">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
+                    <span data-i18n="hero_badge">Exclusivo para Estudios Jurídicos</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-9xl font-serif font-bold text-slate-950 mb-10 leading-[0.95] tracking-tighter" data-i18n="hero_title">
+                    Landing Pages para Abogados que quieren <span class="italic text-indigo-600">más clientes</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-slate-600 mb-14 max-w-3xl mx-auto leading-relaxed font-medium" data-i18n="hero_subtitle">
+                    Diseños profesionales, rápidos y optimizados para que tu estudio reciba consultas reales desde el primer día.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-20">
+                    <a href="#contacto" class="w-full sm:w-auto px-12 py-6 bg-slate-950 text-white rounded-2xl font-bold text-xl hover:bg-indigo-600 transition-all shadow-2xl shadow-slate-950/20 flex items-center justify-center gap-3 group">
+                        <span data-i18n="hero_cta_primary">Empezar ahora</span>
+                        <i data-lucide="arrow-up-right" class="w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#demos" class="w-full sm:w-auto px-12 py-6 bg-white border-2 border-slate-100 text-slate-900 rounded-2xl font-bold text-xl hover:bg-slate-50 transition-all flex items-center justify-center" data-i18n="hero_cta_secondary">
+                        Ver ejemplos
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-10 text-slate-400 font-bold uppercase text-[10px] tracking-[0.2em]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 bg-indigo-600 rounded-full"></div>
+                        <span data-i18n="hero_feature_1">Entrega en 7 días</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 bg-indigo-600 rounded-full"></div>
+                        <span data-i18n="hero_feature_2">Diseño profesional</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-1.5 h-1.5 bg-indigo-600 rounded-full"></div>
+                        <span data-i18n="hero_feature_3">Optimización para captar clientes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demos Section -->
+    <section id="demos" class="py-40 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto mb-32">
+                <h2 class="text-5xl md:text-7xl font-serif font-bold text-slate-950 mb-8 leading-tight" data-i18n="demos_title">
+                    Así se verá tu <span class="text-indigo-600 italic">landing page</span>
+                </h2>
+                <p class="text-slate-500 text-xl max-w-2xl mx-auto" data-i18n="demos_subtitle">
+                    Diseños reales pensados para generar consultas y transmitir confianza desde el primer segundo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-32">
+                <!-- Demo 1 -->
+                <div class="group">
+                    <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden mb-10 shadow-2xl transition-all duration-700 group-hover:shadow-indigo-900/10 group-hover:-translate-y-4">
+                        <img src="src/img/d1.png" alt="Estudio Jurídico Premium" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" referrerPolicy="no-referrer">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-indigo-900/40 transition-colors duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-8 group-hover:translate-y-0">
+                            <a href="https://playful-blancmange-bd1e36.netlify.app/" target="_blank" class="px-10 py-5 bg-white text-slate-950 rounded-2xl font-bold flex items-center gap-3 shadow-2xl hover:bg-indigo-50 transition-all active:scale-95">
+                                <span data-i18n="demos_cta">Ver página en vivo</span>
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                        <div class="absolute top-8 left-8 flex gap-3">
+                            <span class="px-4 py-1.5 bg-indigo-600/90 backdrop-blur-md border border-indigo-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_corporate">Corporativo</span>
+                            <span class="px-4 py-1.5 bg-indigo-600/90 backdrop-blur-md border border-indigo-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_modern">Moderno</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-serif font-bold text-slate-950 mb-4 group-hover:text-indigo-600 transition-colors" data-i18n="demo1_title">Estudio Jurídico Premium</h3>
+                    <p class="text-slate-500 text-base leading-relaxed mb-6 font-medium" data-i18n="demo1_desc">Diseñada para transmitir autoridad y generar consultas de clientes de alto valor.</p>
+                </div>
+
+                <!-- Demo 2 -->
+                <div class="group">
+                    <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden mb-10 shadow-2xl transition-all duration-700 group-hover:shadow-blue-900/10 group-hover:-translate-y-4">
+                        <img src="src/img/d2.png" alt="Abogado Corporativo" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" referrerPolicy="no-referrer">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-blue-900/40 transition-colors duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-8 group-hover:translate-y-0">
+                            <a href="https://soft-kashata-a308fb.netlify.app/" target="_blank" class="px-10 py-5 bg-white text-slate-950 rounded-2xl font-bold flex items-center gap-3 shadow-2xl hover:bg-blue-50 transition-all active:scale-95">
+                                <span data-i18n="demos_cta">Ver página en vivo</span>
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                        <div class="absolute top-8 left-8 flex gap-3">
+                            <span class="px-4 py-1.5 bg-blue-600/90 backdrop-blur-md border border-blue-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_elegant">Elegante</span>
+                            <span class="px-4 py-1.5 bg-blue-600/90 backdrop-blur-md border border-blue-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_professional">Profesional</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-serif font-bold text-slate-950 mb-4 group-hover:text-blue-600 transition-colors" data-i18n="demo2_title">Abogado Corporativo</h3>
+                    <p class="text-slate-500 text-base leading-relaxed mb-6 font-medium" data-i18n="demo2_desc">Enfocada en captar empresas y clientes corporativos con una imagen de prestigio.</p>
+                </div>
+
+                <!-- Demo 3 -->
+                <div class="group">
+                    <div class="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden mb-10 shadow-2xl transition-all duration-700 group-hover:shadow-rose-900/10 group-hover:-translate-y-4">
+                        <img src="src/img/d3.png" alt="Especialista en Sucesiones" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" referrerPolicy="no-referrer">
+                        <div class="absolute inset-0 bg-slate-900/20 group-hover:bg-rose-900/40 transition-colors duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-8 group-hover:translate-y-0">
+                            <a href="https://taupe-twilight-5feb27.netlify.app/" target="_blank" class="px-10 py-5 bg-white text-slate-950 rounded-2xl font-bold flex items-center gap-3 shadow-2xl hover:bg-rose-50 transition-all active:scale-95">
+                                <span data-i18n="demos_cta">Ver página en vivo</span>
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                        <div class="absolute top-8 left-8 flex gap-3">
+                            <span class="px-4 py-1.5 bg-rose-600/90 backdrop-blur-md border border-rose-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_empathetic">Empático</span>
+                            <span class="px-4 py-1.5 bg-rose-600/90 backdrop-blur-md border border-rose-400 rounded-full text-[10px] font-black uppercase tracking-[0.15em] text-white" data-i18n="tag_conversion">Conversión</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-serif font-bold text-slate-950 mb-4 group-hover:text-rose-600 transition-colors" data-i18n="demo3_title">Especialista en Sucesiones</h3>
+                    <p class="text-slate-500 text-base leading-relaxed mb-6 font-medium" data-i18n="demo3_desc">Optimizada para generar confianza inmediata en momentos críticos y captar casos específicos.</p>
+                </div>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-10 py-20 border-y border-slate-100">
+                <div class="flex items-center gap-4">
+                    <div class="flex -space-x-3">
+                        <div class="w-12 h-12 rounded-full border-2 border-white bg-slate-100 overflow-hidden">
+                            <img src="https://picsum.photos/seed/lawyer1/100/100" alt="Client" referrerPolicy="no-referrer">
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-2 border-white bg-slate-100 overflow-hidden">
+                            <img src="https://picsum.photos/seed/lawyer2/100/100" alt="Client" referrerPolicy="no-referrer">
+                        </div>
+                        <div class="w-12 h-12 rounded-full border-2 border-white bg-slate-100 overflow-hidden">
+                            <img src="https://picsum.photos/seed/lawyer3/100/100" alt="Client" referrerPolicy="no-referrer">
+                        </div>
+                    </div>
+                    <div class="text-sm font-medium text-slate-500">
+                        <span class="text-slate-950 font-bold" data-i18n="proof_number">+20</span> <span data-i18n="proof_text">landing pages entregadas</span>
+                    </div>
+                </div>
+                <div class="hidden md:block w-px h-8 bg-slate-200"></div>
+                <div class="flex items-center gap-3 text-sm font-medium text-slate-500">
+                    <i data-lucide="check-circle-2" class="w-6 h-6 text-indigo-600"></i>
+                    <span data-i18n="proof_satisfaction">Clientes satisfechos en el sector legal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section id="beneficios" class="py-40 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto mb-32">
+                <h2 class="text-5xl md:text-7xl font-serif font-bold text-slate-950 mb-8 leading-tight" data-i18n="benefits_title">
+                    Diseñadas para generar clientes, <span class="text-indigo-600 italic">no solo verse bien</span>
+                </h2>
+                <p class="text-slate-500 text-xl max-w-2xl mx-auto" data-i18n="benefits_subtitle">
+                    Cada elemento está pensado para aumentar la confianza y convertir visitas en consultas reales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-32">
+                <!-- Beneficio 1 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-indigo-600 transition-all">
+                        <i data-lucide="zap" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit1_title">Más consultas desde el primer día</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit1_desc">Tu web está optimizada para que cada visita se convierta en un posible cliente.</p>
+                </div>
+
+                <!-- Beneficio 2 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-blue-600 transition-all">
+                        <i data-lucide="shield" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit2_title">Autoridad y confianza inmediata</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit2_desc">Diseños que transmiten profesionalismo y seguridad desde el primer vistazo.</p>
+                </div>
+
+                <!-- Beneficio 3 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-indigo-600 transition-all">
+                        <i data-lucide="message-square" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit3_title">Optimización para WhatsApp</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit3_desc">Los clientes pueden contactarte en segundos sin fricción.</p>
+                </div>
+
+                <!-- Beneficio 4 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-rose-600 transition-all">
+                        <i data-lucide="gauge" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit4_title">No perdés clientes por velocidad</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit4_desc">Carga rápida para evitar que los usuarios abandonen la página.</p>
+                </div>
+
+                <!-- Beneficio 5 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-blue-600 transition-all">
+                        <i data-lucide="smartphone" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit5_title">Pensado para celular</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit5_desc">La mayoría de las consultas vienen desde mobile, y tu web estará optimizada para eso.</p>
+                </div>
+
+                <!-- Beneficio 6 -->
+                <div class="p-12 bg-white border border-slate-100 rounded-[2.5rem] hover:bg-slate-50 transition-all group shadow-sm hover:shadow-2xl hover:shadow-indigo-900/5">
+                    <div class="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mb-10 group-hover:scale-110 group-hover:bg-rose-600 transition-all">
+                        <i data-lucide="clock" class="text-white w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold text-slate-950 mb-5" data-i18n="benefit6_title">Entrega rápida</h3>
+                    <p class="text-slate-500 text-base leading-relaxed font-medium" data-i18n="benefit6_desc">Tu landing lista en pocos días para empezar a generar resultados cuanto antes.</p>
+                </div>
+            </div>
+
+            <!-- Section Footer CTA -->
+            <div class="text-center bg-slate-950 border border-slate-900 rounded-[4rem] p-20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] -ml-48 -mb-48"></div>
+                
+                <h3 class="text-4xl md:text-6xl font-serif font-bold text-white mb-12 max-w-4xl mx-auto leading-tight relative z-10" data-i18n="benefits_footer_title">
+                    Empezá a recibir más consultas con una landing diseñada para vender.
+                </h3>
+                <a href="#contacto" class="px-14 py-6 bg-indigo-600 text-white rounded-2xl font-bold text-2xl hover:bg-indigo-500 transition-all shadow-2xl shadow-indigo-600/30 relative z-10 active:scale-95 inline-flex items-center justify-center" data-i18n="nav_cta">
+                    Empezar ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="planes" class="py-40 bg-slate-50 relative overflow-hidden">
+        <!-- Background Decorations -->
+        <div class="absolute top-0 left-0 w-full h-full -z-10 opacity-30">
+            <div class="absolute top-1/4 left-0 w-[600px] h-[600px] bg-indigo-100 rounded-full blur-[120px] -ml-96"></div>
+            <div class="absolute bottom-1/4 right-0 w-[600px] h-[600px] bg-blue-100 rounded-full blur-[120px] -mr-96"></div>
+        </div>
+
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto mb-24">
+                <h2 class="text-5xl md:text-7xl font-serif font-bold text-slate-950 mb-8 leading-tight" data-i18n="plans_title">
+                    Elegí tu plan y empezá a <span class="text-indigo-600 italic">recibir clientes</span>
+                </h2>
+                <p class="text-slate-500 text-xl max-w-2xl mx-auto font-medium" data-i18n="plans_subtitle">
+                    Landing pages diseñadas para abogados que quieren resultados reales. Sin permanencias, sin complicaciones.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-7xl mx-auto">
+                <!-- Plan 1: Starter -->
+                <div class="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-slate-200/50 transition-all flex flex-col">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-serif font-bold text-slate-950 mb-2" data-i18n="plan1_name">Starter</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-slate-950">$60</span>
+                            <span class="text-slate-400 font-medium" data-i18n="plan_price_suffix">/ pago único</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-5 mb-12 flex-grow">
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan1_feature1">Landing page profesional</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan1_feature2">Diseño moderno y responsive</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan1_feature3">Botón de WhatsApp</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan1_feature4">Entrega en 7 días</span>
+                        </li>
+                    </ul>
+
+                    <a href="#contacto" class="w-full py-5 bg-slate-50 text-slate-950 rounded-2xl font-bold text-lg hover:bg-slate-950 hover:text-white transition-all border border-slate-100 flex items-center justify-center" data-i18n="plan1_cta">
+                        Quiero empezar
+                    </a>
+                </div>
+
+                <!-- Plan 2: Profesional (Highlighted) -->
+                <div class="bg-white p-10 rounded-[3rem] border-2 border-indigo-600 shadow-2xl shadow-indigo-900/10 transition-all flex flex-col relative scale-105 z-10">
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-indigo-600 text-white px-6 py-2 rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-xl" data-i18n="plan2_badge">
+                        Más elegido
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center gap-2 mb-2">
+                            <h3 class="text-2xl font-serif font-bold text-slate-950" data-i18n="plan2_name">Profesional</h3>
+                            <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-slate-950">$90</span>
+                            <span class="text-slate-400 font-medium" data-i18n="plan_price_suffix">/ pago único</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-5 mb-12 flex-grow">
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan2_feature1">Todo lo del plan Starter</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan2_feature2">Optimización para captar clientes</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan2_feature3">SEO básico</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan2_feature4">Estructura pensada para conversión</span>
+                        </li>
+                    </ul>
+
+                    <a href="#contacto" class="w-full py-5 bg-indigo-600 text-white rounded-2xl font-bold text-lg hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-600/20 flex items-center justify-center" data-i18n="plan2_cta">
+                        Este es para mí
+                    </a>
+                </div>
+
+                <!-- Plan 3: Premium -->
+                <div class="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-slate-200/50 transition-all flex flex-col">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-serif font-bold text-slate-950 mb-2" data-i18n="plan3_name">Premium</h3>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-slate-950">$120</span>
+                            <span class="text-slate-400 font-medium" data-i18n="plan_price_suffix">/ pago único</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-5 mb-12 flex-grow">
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan3_feature1">Todo lo anterior</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan3_feature2">Copywriting optimizado</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan3_feature3">Ajustes personalizados</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-600 font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>
+                            <span data-i18n="plan3_feature4">Soporte post entrega</span>
+                        </li>
+                    </ul>
+
+                    <a href="#contacto" class="w-full py-5 bg-slate-50 text-slate-950 rounded-2xl font-bold text-lg hover:bg-slate-950 hover:text-white transition-all border border-slate-100 flex items-center justify-center" data-i18n="plan3_cta">
+                        Quiero resultados
+                    </a>
+                </div>
+            </div>
+
+            <!-- Trust Phrases & WhatsApp CTA -->
+            <div class="mt-24 text-center">
+                <p class="text-slate-400 font-bold uppercase text-[10px] tracking-[0.3em] mb-12" data-i18n="plans_footer_badge">
+                    Te asesoramos gratis antes de empezar.
+                </p>
+                
+                <div class="inline-flex flex-col md:flex-row items-center gap-6 p-8 bg-white border border-slate-100 rounded-[2.5rem] shadow-xl shadow-slate-200/40">
+                    <div class="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center text-white">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-slate-600 font-medium text-lg" data-i18n="plans_footer_text">
+                        ¿No estás seguro de qué plan elegir? <span class="text-slate-950 font-bold">Escribinos por WhatsApp</span> y te recomendamos el mejor para tu caso.
+                    </p>
+                    <a href="https://wa.me/543888516443" target="_blank" class="px-8 py-4 bg-green-500 text-white rounded-xl font-bold hover:bg-green-600 transition-all flex items-center gap-2">
+                        <span data-i18n="plans_footer_cta">Consultar ahora</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-40 relative overflow-hidden bg-white">
+        <div class="absolute top-0 left-0 w-full h-full -z-10 opacity-10">
+            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-100 rounded-full blur-[140px]"></div>
+            <div class="absolute bottom-0 left-0 w-[700px] h-[700px] bg-slate-100 rounded-full blur-[120px]"></div>
+        </div>
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-32 items-start">
+                <!-- Left Side: Text & WhatsApp -->
+                <div>
+                    <h2 class="text-5xl md:text-8xl font-serif font-bold text-slate-950 mb-12 tracking-tighter leading-[0.9]" data-i18n="contact_title">
+                        Empezá a recibir más <span class="text-indigo-600 italic">consultas esta semana</span>
+                    </h2>
+                    <p class="text-slate-500 text-2xl mb-16 max-w-lg leading-relaxed font-medium" data-i18n="contact_subtitle">
+                        Contanos sobre tu estudio y te mostramos cómo una landing puede ayudarte a conseguir clientes reales. Respondemos en menos de 24 horas. Sin compromiso.
+                    </p>
+                    
+                    <div>
+                    <a href="https://wa.me/543888516443" target="_blank" class="flex items-center gap-8 px-10 py-6 bg-white border-2 border-slate-100 text-slate-950 rounded-3xl font-bold hover:bg-slate-50 transition-all group shadow-2xl shadow-slate-900/5">
+                        <div class="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+                            <i data-lucide="message-square" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[10px] uppercase tracking-[0.2em] text-indigo-600 font-black mb-1" data-i18n="contact_whatsapp_badge">Opción rápida</div>
+                            <div class="text-2xl" data-i18n="contact_whatsapp_text">Hablar por WhatsApp</div>
+                        </div>
+                    </a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Form -->
+                <div class="relative">
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-10 right-8 md:right-12 bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold text-sm shadow-[0_20px_50px_rgba(79,70,229,0.3)] z-10 rotate-3 flex items-center gap-2 border border-indigo-400 animate-bounce-subtle">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span data-i18n="contact_form_badge">Entrega en 7 días</span>
+                    </div>
+
+                    <div class="bg-white border border-slate-100 p-10 md:p-16 rounded-[3.5rem] shadow-[0_40px_80px_-15px_rgba(15,23,42,0.08)] relative overflow-hidden group">
+                        <!-- Subtle background decoration -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -mr-32 -mt-32 transition-transform duration-1000 group-hover:scale-110"></div>
+                        
+                        <form action="https://formspree.io/f/juanezequielhinojosa@gmail.com" method="POST" class="space-y-8 relative z-10" id="contact-form">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">
+                                        <i data-lucide="user" class="w-3 h-3 text-indigo-500"></i>
+                                        <span data-i18n="form_name">Nombre</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        name="name"
+                                        placeholder="Tu nombre completo"
+                                        data-i18n-placeholder="form_name_placeholder"
+                                        required
+                                        class="w-full bg-slate-50/50 border-2 border-slate-50 rounded-2xl px-6 py-5 text-slate-950 focus:outline-none focus:border-indigo-600 focus:bg-white transition-all placeholder:text-slate-300 font-medium shadow-sm"
+                                    >
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">
+                                        <i data-lucide="mail" class="w-3 h-3 text-indigo-500"></i>
+                                        <span data-i18n="form_email">Email</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        name="email"
+                                        placeholder="tu@email.com"
+                                        data-i18n-placeholder="form_email_placeholder"
+                                        required
+                                        class="w-full bg-slate-50/50 border-2 border-slate-50 rounded-2xl px-6 py-5 text-slate-950 focus:outline-none focus:border-indigo-600 focus:bg-white transition-all placeholder:text-slate-300 font-medium shadow-sm"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">
+                                    <i data-lucide="briefcase" class="w-3 h-3 text-indigo-500"></i>
+                                    <span data-i18n="form_specialty">Especialidad / Estudio</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    name="specialty"
+                                    placeholder="Ej: Derecho de Familia, Sucesiones..."
+                                    data-i18n-placeholder="form_specialty_placeholder"
+                                    class="w-full bg-slate-50/50 border-2 border-slate-50 rounded-2xl px-6 py-5 text-slate-950 focus:outline-none focus:border-indigo-600 focus:bg-white transition-all placeholder:text-slate-300 font-medium shadow-sm"
+                                >
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1">
+                                    <i data-lucide="message-circle" class="w-3 h-3 text-indigo-500"></i>
+                                    <span data-i18n="form_message">Mensaje</span>
+                                </label>
+                                <textarea 
+                                    rows="4"
+                                    name="message"
+                                    placeholder="Contame sobre tu proyecto o qué objetivos tenés"
+                                    data-i18n-placeholder="form_message_placeholder"
+                                    required
+                                    class="w-full bg-slate-50/50 border-2 border-slate-50 rounded-2xl px-6 py-5 text-slate-950 focus:outline-none focus:border-indigo-600 focus:bg-white transition-all resize-none placeholder:text-slate-300 font-medium shadow-sm"
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="w-full py-6 bg-slate-950 text-white rounded-2xl font-bold text-xl hover:bg-indigo-600 transition-all shadow-[0_20px_40px_rgba(15,23,42,0.2)] hover:shadow-[0_20px_40px_rgba(79,70,229,0.3)] active:scale-[0.98] flex items-center justify-center gap-3 group">
+                                <span data-i18n="form_cta">Solicitar mi landing</span>
+                                <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                            </button>
+
+                            <div id="form-status" class="hidden p-6 rounded-2xl text-center font-bold text-lg animate-in fade-in slide-in-from-bottom-4 duration-500">
+                                <!-- Status message will be injected here -->
+                            </div>
+                            
+                            <div class="flex flex-wrap items-center justify-center gap-8 pt-8 border-t border-slate-100">
+                                <div class="flex items-center gap-2 text-[9px] font-black text-slate-400 uppercase tracking-[0.15em]">
+                                    <i data-lucide="check" class="w-3 h-3 text-indigo-600"></i>
+                                    <span data-i18n="form_footer_1">Sin compromiso</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-[9px] font-black text-slate-400 uppercase tracking-[0.15em]">
+                                    <i data-lucide="check" class="w-3 h-3 text-indigo-600"></i>
+                                    <span data-i18n="form_footer_2">Respuesta rápida</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-[9px] font-black text-slate-400 uppercase tracking-[0.15em]">
+                                    <i data-lucide="check" class="w-3 h-3 text-indigo-600"></i>
+                                    <span data-i18n="form_footer_3">100% personalizado</span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 bg-slate-950 border-t border-slate-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white">
+                        <i data-lucide="scale" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-serif font-bold text-white tracking-tight">LegalFlow</span>
+                </div>
+                
+                <div class="flex gap-12">
+                    <a href="#demos" class="text-sm font-bold text-slate-400 hover:text-indigo-400 transition-colors uppercase tracking-widest" data-i18n="nav_demos">Demos</a>
+                    <a href="#beneficios" class="text-sm font-bold text-slate-400 hover:text-indigo-400 transition-colors uppercase tracking-widest" data-i18n="nav_benefits">Beneficios</a>
+                    <a href="#planes" class="text-sm font-bold text-slate-400 hover:text-indigo-400 transition-colors uppercase tracking-widest" data-i18n="nav_plans">Planes</a>
+                    <a href="#contacto" class="text-sm font-bold text-slate-400 hover:text-indigo-400 transition-colors uppercase tracking-widest" data-i18n="nav_contact">Contacto</a>
+                </div>
+
+                <div class="text-sm text-slate-500 font-bold uppercase tracking-widest" data-i18n="footer_copy">
+                    © 2024 LegalFlow.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.js"></script>
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
